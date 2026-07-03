@@ -283,7 +283,7 @@ $sinPadding = true;
                     $tecnoEstado = $estadosDocumentos['vehiculo_TECNOMECANICA'] ?? null;
                     $requiereTecnoPort = $vehiculo->requiereTecnomecanica();
                     $fechaPrimeraRevPort = $vehiculo->fechaPrimeraTecnomecanica();
-                    $esVehiculoNuevoExento = $vehiculo->fecha_matricula && !$requiereTecnoPort && (!$tecnoEstado || ($tecnoEstado['mensaje'] ?? '') === 'Sin registro');
+                    $esVehiculoNuevoExento = $vehiculo->fecha_matricula && !$requiereTecnoPort && (!$tecnoEstado || ($tecnoEstado['estado'] ?? '') === 'SIN_REGISTRO');
                     @endphp
                     <div class="card h-100 border-{{ $esVehiculoNuevoExento ? 'success' : ($tecnoEstado['clase'] ?? 'secondary') }}">
                         <div class="card-body text-center py-3">
