@@ -42,7 +42,7 @@
         @yield('content')
     </div>
     <footer class="text-center py-2" style="font-size:0.72rem; color:#888; border-top:1px solid #eee;">
-        Control Vehicular &middot; v1.3.0
+        Control Vehicular &middot; v1.3.1
         @if(auth()->check() && auth()->user()->rol === 'ADMIN')
         &middot; <a href="{{ route('admin.about') }}" style="color:#5B8238; text-decoration:none;">ver detalles</a>
         @endif
@@ -311,7 +311,7 @@
     <div class="content con-sidebar">
         @yield('content')
         <footer class="text-center py-2 mt-3" style="font-size:0.72rem; color:#888; border-top:1px solid #eee;">
-            Control Vehicular &middot; v1.3.0
+            Control Vehicular &middot; v1.3.1
             @if(auth()->check() && auth()->user()->rol === 'ADMIN')
             &middot; <a href="{{ route('admin.about') }}" style="color:#5B8238; text-decoration:none;">ver detalles</a>
             @endif
@@ -324,7 +324,7 @@
         @yield('content')
     </div>
     <footer class="text-center py-2" style="font-size:0.72rem; color:#888; border-top:1px solid #eee;">
-        Control Vehicular &middot; v1.3.0
+        Control Vehicular &middot; v1.3.1
     </footer>
     @endif
 
