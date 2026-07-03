@@ -175,7 +175,8 @@ class Alerta extends Model
                 $q2->whereNotNull('id_doc_vehiculo')
                     ->whereHas('documentoVehiculo', function ($docQuery) {
                         $docQuery->whereNull('reemplazado_por')
-                            ->where('estado', '!=', 'REEMPLAZADO');
+                            ->where('estado', '!=', 'REEMPLAZADO')
+                            ->whereHas('vehiculo'); // excluye alertas de vehículos soft-deleted
                     });
             })
             // Alertas directas al vehículo (sin documento registrado)
