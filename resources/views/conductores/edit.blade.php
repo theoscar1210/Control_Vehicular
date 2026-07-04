@@ -79,9 +79,21 @@
                         </select>
                     </div>
                     <div class="col-sm-6 col-md-4">
-                        <label class="form-label fw-semibold">Identificación</label>
+                        <label class="form-label fw-semibold">
+                            Identificación
+                            @if(auth()->user()->rol !== 'ADMIN')
+                            <i class="fa-solid fa-lock text-muted ms-1" title="Solo el administrador puede editar la identificación"></i>
+                            @endif
+                        </label>
+                        @if(auth()->user()->rol === 'ADMIN')
                         <input type="text" name="identificacion" value="{{ old('identificacion', $conductor->identificacion) }}"
                             class="form-control rounded-3 border-success-subtle">
+                        @else
+                        <input type="text" value="{{ $conductor->identificacion }}"
+                            class="form-control rounded-3" readonly
+                            style="background-color:#e9ecef;cursor:not-allowed;">
+                        <input type="hidden" name="identificacion" value="{{ $conductor->identificacion }}">
+                        @endif
                     </div>
                     <div class="col-sm-6 col-md-4">
                         <label class="form-label fw-semibold">Teléfono</label>

@@ -183,6 +183,34 @@ class DocumentoVehiculoController extends Controller
 
     /**
      * ============================================
+     * CORRECCIÓN DE TIPO DE DOCUMENTO (solo ADMIN)
+     * ============================================
+     */
+    public function corregirTipo(Request $request, $idVehiculo, $idDocumento)
+    {
+        if (auth()->user()->rol !== 'ADMIN') {
+            abort(403);
+        }
+
+        $vehiculo  = Vehiculo::findOrFail($idVehiculo);
+        $documento = DocumentoVehiculo::where('id_doc_vehiculo', $idDocumento)
+            ->where('id_vehiculo', $vehiculo->id_vehiculo)
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'tipo_documento' => ['required', \Illuminate\Validation\Rule::in(DocumentoVehiculo::TIPOS)],
+        ]);
+
+        $tipoAnterior = $documento->tipo_documento;
+        $documento->update(['tipo_documento' => $validated['tipo_documento']]);
+
+        return redirect()
+            ->route('vehiculos.documentos.historial.completo', $vehiculo->id_vehiculo)
+            ->with('success', "Tipo corregido de «{$tipoAnterior}» a «{$validated['tipo_documento']}».");
+    }
+
+    /**
+     * ============================================
      * FORMULARIO DE EDICIÓN/RENOVACIÓN
      * ============================================
      */

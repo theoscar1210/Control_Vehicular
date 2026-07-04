@@ -87,13 +87,22 @@ $sinPadding = true;
                             <div class="col-md-6 mb-3">
                                 <label for="placa" class="form-label fw-semibold">
                                     Placa <span class="text-danger">*</span>
+                                    @if(auth()->user()->rol !== 'ADMIN')
+                                    <i class="fa-solid fa-lock text-muted ms-1" title="Solo el administrador puede editar la placa"></i>
+                                    @endif
                                 </label>
+                                @if(auth()->user()->rol === 'ADMIN')
                                 <input type="text"
                                     class="form-control @error('placa') is-invalid @enderror"
-                                    id="placa"
-                                    name="placa"
+                                    id="placa" name="placa"
                                     value="{{ old('placa', $vehiculo->placa) }}"
                                     required>
+                                @else
+                                <input type="text" class="form-control" id="placa"
+                                    value="{{ $vehiculo->placa }}" readonly
+                                    style="background-color:#e9ecef;cursor:not-allowed;">
+                                <input type="hidden" name="placa" value="{{ $vehiculo->placa }}">
+                                @endif
                                 @error('placa')
                                 <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -205,18 +214,24 @@ $sinPadding = true;
                             <div class="col-md-4 mb-3">
                                 <label for="fecha_matricula" class="form-label fw-semibold">
                                     Fecha de Matrícula
-                                    <i class="fa-solid fa-lock text-muted ms-1" title="Campo no editable"></i>
+                                    @if(auth()->user()->rol !== 'ADMIN')
+                                    <i class="fa-solid fa-lock text-muted ms-1" title="Solo el administrador puede editar este campo"></i>
+                                    @endif
                                 </label>
+                                @if(auth()->user()->rol === 'ADMIN')
                                 <input type="date"
-                                    class="form-control"
-                                    id="fecha_matricula"
+                                    class="form-control @error('fecha_matricula') is-invalid @enderror"
+                                    id="fecha_matricula" name="fecha_matricula"
+                                    value="{{ old('fecha_matricula', $vehiculo->fecha_matricula ? \Carbon\Carbon::parse($vehiculo->fecha_matricula)->format('Y-m-d') : '') }}">
+                                @error('fecha_matricula')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                                @else
+                                <input type="date" class="form-control" id="fecha_matricula"
                                     value="{{ $vehiculo->fecha_matricula ? \Carbon\Carbon::parse($vehiculo->fecha_matricula)->format('Y-m-d') : '' }}"
-                                    readonly
-                                    style="background-color: #e9ecef; cursor: not-allowed;">
-                                <small class="text-muted">
-                                    <i class="fa-solid fa-info-circle me-1"></i>
-                                    Este campo no es editable por el sistema
-                                </small>
+                                    readonly style="background-color:#e9ecef;cursor:not-allowed;">
+                                <input type="hidden" name="fecha_matricula" value="{{ $vehiculo->fecha_matricula ? \Carbon\Carbon::parse($vehiculo->fecha_matricula)->format('Y-m-d') : '' }}">
+                                @endif
                             </div>
                         </div>
 
@@ -290,14 +305,23 @@ $sinPadding = true;
 
                         <div class="mb-3">
                             <label for="propietario_documento" class="form-label fw-semibold">
-                                Documento Identidad<span class="text-danger">*</span>
+                                Documento Identidad <span class="text-danger">*</span>
+                                @if(auth()->user()->rol !== 'ADMIN')
+                                <i class="fa-solid fa-lock text-muted ms-1" title="Solo el administrador puede editar la identificación"></i>
+                                @endif
                             </label>
+                            @if(auth()->user()->rol === 'ADMIN')
                             <input type="text"
                                 class="form-control @error('propietario_documento') is-invalid @enderror"
-                                id="propietario_documento"
-                                name="propietario_documento"
-                                value="{{ old('propietario_documento', $vehiculo->propietario->documento) }}"
+                                id="propietario_documento" name="propietario_documento"
+                                value="{{ old('propietario_documento', $vehiculo->propietario->identificacion) }}"
                                 required>
+                            @else
+                            <input type="text" class="form-control" id="propietario_documento"
+                                value="{{ $vehiculo->propietario->identificacion }}"
+                                readonly style="background-color:#e9ecef;cursor:not-allowed;">
+                            <input type="hidden" name="propietario_documento" value="{{ $vehiculo->propietario->identificacion }}">
+                            @endif
                             @error('propietario_documento')
                             <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

@@ -188,18 +188,18 @@ class VehiculoController extends Controller
             DB::transaction(function () use ($validated, $id, $request) {
                 $vehiculo = Vehiculo::findOrFail($id);
 
+                $esAdmin = auth()->user()->rol === 'ADMIN';
+
                 // 1. ACTUALIZAR PROPIETARIO
                 $vehiculo->propietario->update([
-                    'nombre'    => $validated['propietario_nombre'],
-                    'apellido'  => $validated['propietario_apellido'],
-                    'documento' => $validated['propietario_documento'],
-                    'telefono'  => $validated['propietario_telefono'] ?? null,
-                    'email'     => $validated['propietario_email'] ?? null,
+                    'nombre'         => $validated['propietario_nombre'],
+                    'apellido'       => $validated['propietario_apellido'],
+                    'identificacion' => $validated['propietario_documento'],
                 ]);
 
                 // 2. ACTUALIZAR VEHÍCULO
                 $vehiculo->update([
-                    'placa'           => $validated['placa'],
+                    'placa'           => $esAdmin ? $validated['placa'] : $vehiculo->placa,
                     'marca'           => $validated['marca'],
                     'modelo'          => $validated['modelo'],
                     'color'           => $validated['color'],
@@ -207,7 +207,9 @@ class VehiculoController extends Controller
                     'estado'          => $validated['estado'],
                     'clasificacion'   => $validated['clasificacion'] ?? 'EMPLEADO',
                     'id_conductor'    => $validated['id_conductor'],
-                    'fecha_matricula' => $validated['fecha_matricula'] ?? null,
+                    'fecha_matricula' => $esAdmin
+                        ? ($validated['fecha_matricula'] ?? $vehiculo->fecha_matricula)
+                        : $vehiculo->fecha_matricula,
                 ]);
 
                 // 3. ACTUALIZAR O CREAR TARJETA DE PROPIEDAD

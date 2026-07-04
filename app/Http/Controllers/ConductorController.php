@@ -294,7 +294,9 @@ class ConductorController extends Controller
                 'nombre' => $validated['nombre'],
                 'apellido' => $validated['apellido'],
                 'tipo_doc' => $validated['tipo_doc'],
-                'identificacion' => $validated['identificacion'],
+                'identificacion' => auth()->user()->rol === 'ADMIN'
+                    ? $validated['identificacion']
+                    : $conductor->identificacion,
                 'telefono' => $validated['telefono'] ?? null,
                 'telefono_emergencia' => $validated['telefono_emergencia'] ?? null,
                 'clasificacion' => $validated['clasificacion'] ?? $conductor->clasificacion ?? 'EMPLEADO',

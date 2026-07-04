@@ -95,6 +95,16 @@ $textoColor = $claseColor === 'warning' ? 'text-dark' : 'text-white';
             </div>
             @endif
 
+            @if(auth()->user()->rol === 'ADMIN')
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100 mt-2"
+                data-bs-toggle="modal" data-bs-target="#modalCorregirTipo"
+                data-doc-id="{{ $doc->id_doc_vehiculo }}"
+                data-tipo-actual="{{ $doc->tipo_documento }}"
+                data-numero="{{ $doc->numero_documento }}">
+                <i class="fa-solid fa-pen-to-square me-1"></i>Corregir tipo
+            </button>
+            @endif
+
             @if(!$doc->google_drive_file_id && in_array(auth()->user()->rol, ['ADMIN', 'SST']))
             <form action="{{ route('vehiculos.documentos.adjuntar', [$vehiculo->id_vehiculo, $doc->id_doc_vehiculo]) }}"
                 method="POST" enctype="multipart/form-data" class="mt-2">
