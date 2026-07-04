@@ -41,7 +41,7 @@ class StoreDocumentoVehiculoRequest extends FormRequest
     public function rules(): array
     {
         $rules = [
-            'tipo_documento' => 'required|in:SOAT,TECNOMECANICA,TARJETA PROPIEDAD,POLIZA',
+            'tipo_documento' => ['required', \Illuminate\Validation\Rule::in(\App\Models\DocumentoVehiculo::TIPOS)],
             'numero_documento' => 'required|string|max:50',
             'entidad_emisora' => 'nullable|string|max:100',
             'nota' => 'nullable|string|max:255',

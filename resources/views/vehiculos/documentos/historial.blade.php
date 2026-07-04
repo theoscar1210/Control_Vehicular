@@ -539,10 +539,22 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
                             <input type="text" name="entidad_emisora" class="form-control" placeholder="Opcional">
                         </div>
 
-                        <div class="mb-3">
+                        <div class="mb-3" id="campoFechaEmision">
                             <label class="form-label fw-semibold">Fecha de emisión / vigencia <span class="text-danger">*</span></label>
-                            <input type="date" name="fecha_emision" class="form-control" required max="{{ now()->toDateString() }}">
+                            <input type="date" name="fecha_emision" class="form-control" max="{{ now()->toDateString() }}">
                             <small class="text-muted">La fecha de vencimiento se calcula automáticamente según el tipo.</small>
+                        </div>
+
+                        <div class="mb-3" id="campoFechaMatricula" style="display:none;">
+                            <label class="form-label fw-semibold">Fecha de matrícula del vehículo <span class="text-danger">*</span></label>
+                            @if($vehiculo->fecha_matricula)
+                            <input type="date" name="fecha_matricula" class="form-control"
+                                value="{{ $vehiculo->fecha_matricula }}" readonly>
+                            <small class="text-muted">Tomada del registro del vehículo.</small>
+                            @else
+                            <input type="date" name="fecha_matricula" class="form-control" max="{{ now()->toDateString() }}">
+                            <small class="text-muted">Ingrese la fecha de matrícula del vehículo.</small>
+                            @endif
                         </div>
 
                         <div class="mb-3">
@@ -560,6 +572,25 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
             </div>
         </div>
     </div>
+    <script>
+    (function () {
+        const tipoSelect = document.querySelector('#modalAgregarDocumento [name="tipo_documento"]');
+        const campoEmision = document.getElementById('campoFechaEmision');
+        const campoMatricula = document.getElementById('campoFechaMatricula');
+        const inputEmision = campoEmision.querySelector('input');
+
+        const tiposConVencimiento = ['SOAT', 'TECNOMECANICA', 'POLIZA'];
+
+        tipoSelect.addEventListener('change', function () {
+            const tipo = this.value;
+            const esTarjeta = tipo === 'TARJETA PROPIEDAD';
+            const requiereEmision = tiposConVencimiento.includes(tipo);
+
+            campoMatricula.style.display = esTarjeta ? '' : 'none';
+            inputEmision.required = requiereEmision || (!esTarjeta && tipo !== '');
+        });
+    })();
+    </script>
     @endif
 
     {{-- ================= HISTÓRICO (COLAPSABLE) ================= --}}
