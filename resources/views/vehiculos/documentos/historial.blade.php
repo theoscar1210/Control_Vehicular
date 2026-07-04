@@ -510,7 +510,7 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
-                <form action="{{ route('vehiculos.documentos.store', $vehiculo->id_vehiculo) }}" method="POST">
+                <form action="{{ route('vehiculos.documentos.store', $vehiculo->id_vehiculo) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="_from" value="historial">
                     <div class="modal-body">
@@ -560,6 +560,12 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Nota (Opcional)</label>
                             <textarea name="nota" class="form-control" rows="2" placeholder="Observaciones adicionales..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Archivo adjunto (Opcional)</label>
+                            <input type="file" name="archivo" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                            <small class="text-muted">PDF, JPG o PNG — máx. 10 MB. Se sube a Google Drive.</small>
                         </div>
                     </div>
                     <div class="modal-footer">
