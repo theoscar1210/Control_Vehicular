@@ -109,11 +109,17 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
 
     {{-- ================= DOCUMENTOS ACTIVOS ================= --}}
     <div class="card shadow-lg border-0 mb-4">
-        <div class="card-header text-white" style="background-color:#5B8238;">
+        <div class="card-header text-white d-flex justify-content-between align-items-center" style="background-color:#5B8238;">
             <h5 class="mb-0">
                 <i class="fa-solid fa-file-circle-check me-2"></i>
                 Documentos Activos
             </h5>
+            @if(in_array(auth()->user()->rol, ['ADMIN', 'SST']))
+            <button type="button" class="btn btn-sm btn-light text-success fw-semibold"
+                data-bs-toggle="modal" data-bs-target="#modalAgregarDocumento">
+                <i class="fa-solid fa-plus me-1"></i>Agregar documento
+            </button>
+            @endif
         </div>
 
         <div class="card-body p-4">
@@ -485,6 +491,69 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn text-white" style="background-color:#5B8238;">
                             <i class="fa-solid fa-save me-1"></i> Guardar SOAT
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @endif
+
+    {{-- ================= MODAL AGREGAR DOCUMENTO GENÉRICO (ADMIN/SST) ================= --}}
+    @if(in_array(auth()->user()->rol, ['ADMIN', 'SST']))
+    <div class="modal fade" id="modalAgregarDocumento" tabindex="-1" aria-labelledby="modalAgregarDocumentoLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color:#5B8238;">
+                    <h5 class="modal-title" id="modalAgregarDocumentoLabel">
+                        <i class="fa-solid fa-plus-circle me-2"></i>Agregar documento
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form action="{{ route('vehiculos.documentos.store', $vehiculo->id_vehiculo) }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="_from" value="historial">
+                    <div class="modal-body">
+                        <div class="alert alert-info py-2 small mb-3">
+                            <i class="fa-solid fa-info-circle me-1"></i>
+                            <strong>{{ $vehiculo->placa }}</strong> — {{ $vehiculo->marca }} {{ $vehiculo->modelo }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Tipo de documento <span class="text-danger">*</span></label>
+                            <select name="tipo_documento" class="form-select" required>
+                                <option value="">-- Seleccione --</option>
+                                @foreach(\App\Models\DocumentoVehiculo::TIPOS as $tipo)
+                                <option value="{{ $tipo }}">{{ str_replace('_', ' ', $tipo) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Número de documento <span class="text-danger">*</span></label>
+                            <input type="text" name="numero_documento" class="form-control text-uppercase" required placeholder="Número, póliza o código">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Entidad / Aseguradora / CDA</label>
+                            <input type="text" name="entidad_emisora" class="form-control" placeholder="Opcional">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Fecha de emisión / vigencia <span class="text-danger">*</span></label>
+                            <input type="date" name="fecha_emision" class="form-control" required max="{{ now()->toDateString() }}">
+                            <small class="text-muted">La fecha de vencimiento se calcula automáticamente según el tipo.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nota (Opcional)</label>
+                            <textarea name="nota" class="form-control" rows="2" placeholder="Observaciones adicionales..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn text-white" style="background-color:#5B8238;">
+                            <i class="fa-solid fa-save me-1"></i>Guardar documento
                         </button>
                     </div>
                 </form>
