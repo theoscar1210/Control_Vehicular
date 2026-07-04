@@ -54,7 +54,7 @@ class StoreDocumentoVehiculoRequest extends FormRequest
         }
 
         if ($this->tipo_documento === 'TARJETA PROPIEDAD') {
-            $rules['fecha_matricula'] = 'required|date|before_or_equal:today';
+            $rules['fecha_matricula'] = 'nullable|date|before_or_equal:today';
         }
 
         // Validar archivo: solo formatos seguros, sin tipos ejecutables ni documentos con macros

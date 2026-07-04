@@ -545,17 +545,17 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
                             <small class="text-muted">La fecha de vencimiento se calcula automáticamente según el tipo.</small>
                         </div>
 
+                        {{-- fecha_matricula: si el vehículo ya la tiene, se envía siempre como oculto --}}
+                        @if($vehiculo->fecha_matricula)
+                        <input type="hidden" name="fecha_matricula" value="{{ \Carbon\Carbon::parse($vehiculo->fecha_matricula)->toDateString() }}">
+                        @else
+                        {{-- Solo si el vehículo no tiene fecha_matricula, se muestra el campo para TARJETA PROPIEDAD --}}
                         <div class="mb-3" id="campoFechaMatricula" style="display:none;">
-                            <label class="form-label fw-semibold">Fecha de matrícula del vehículo <span class="text-danger">*</span></label>
-                            @if($vehiculo->fecha_matricula)
-                            <input type="date" name="fecha_matricula" class="form-control"
-                                value="{{ $vehiculo->fecha_matricula }}" readonly>
-                            <small class="text-muted">Tomada del registro del vehículo.</small>
-                            @else
+                            <label class="form-label fw-semibold">Fecha de matrícula del vehículo</label>
                             <input type="date" name="fecha_matricula" class="form-control" max="{{ now()->toDateString() }}">
-                            <small class="text-muted">Ingrese la fecha de matrícula del vehículo.</small>
-                            @endif
+                            <small class="text-muted">Ingrese la fecha de matrícula para registrar la Tarjeta de Propiedad.</small>
                         </div>
+                        @endif
 
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Nota (Opcional)</label>
@@ -581,20 +581,13 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
     <script>
     (function () {
         const tipoSelect = document.querySelector('#modalAgregarDocumento [name="tipo_documento"]');
-        const campoEmision = document.getElementById('campoFechaEmision');
         const campoMatricula = document.getElementById('campoFechaMatricula');
-        const inputEmision = campoEmision.querySelector('input');
 
-        const tiposConVencimiento = ['SOAT', 'TECNOMECANICA', 'POLIZA'];
-
-        tipoSelect.addEventListener('change', function () {
-            const tipo = this.value;
-            const esTarjeta = tipo === 'TARJETA PROPIEDAD';
-            const requiereEmision = tiposConVencimiento.includes(tipo);
-
-            campoMatricula.style.display = esTarjeta ? '' : 'none';
-            inputEmision.required = requiereEmision || (!esTarjeta && tipo !== '');
-        });
+        if (tipoSelect && campoMatricula) {
+            tipoSelect.addEventListener('change', function () {
+                campoMatricula.style.display = this.value === 'TARJETA PROPIEDAD' ? '' : 'none';
+            });
+        }
     })();
     </script>
     @endif
