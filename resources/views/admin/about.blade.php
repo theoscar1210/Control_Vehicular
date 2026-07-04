@@ -32,7 +32,7 @@ $sinPadding = true;
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-sm-4 text-center">
-                    <div class="display-6 fw-bold" style="color:#5B8238;">v1.3.1</div>
+                    <div class="display-6 fw-bold" style="color:#5B8238;">v1.3.2</div>
                     <small class="text-muted">Versión estable</small>
                 </div>
                 <div class="col-sm-8">
@@ -75,7 +75,20 @@ $sinPadding = true;
                 <li class="list-group-item">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <span class="badge me-2" style="background-color:#5B8238;">v1.3.1</span>
+                            <span class="badge me-2" style="background-color:#5B8238;">v1.3.2</span>
+                            <strong>Eliminación de documentos mal registrados</strong>
+                            <ul class="mt-2 mb-0 small text-muted">
+                                <li>Admin puede eliminar un documento de vehículo registrado con error desde el historial</li>
+                                <li>Botón "Eliminar documento" en tarjetas SOAT, Tecnomecánica y otros documentos (solo ADMIN)</li>
+                            </ul>
+                        </div>
+                        <small class="text-muted text-nowrap ms-2">Jul 2026</small>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="badge me-2" style="background-color:#6c757d;">v1.3.1</span>
                             <strong>Corrección de bugs en alertas</strong>
                             <ul class="mt-2 mb-0 small text-muted">
                                 <li>Alertas de vehículos/conductores eliminados (soft-delete) ya no aparecen en la campana ni en el centro de alertas</li>

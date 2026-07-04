@@ -183,6 +183,37 @@ class DocumentoVehiculoController extends Controller
 
     /**
      * ============================================
+     * ELIMINAR DOCUMENTO (solo ADMIN)
+     * ============================================
+     */
+    public function destroy(Request $request, $idVehiculo, $idDocumento)
+    {
+        if (auth()->user()->rol !== 'ADMIN') {
+            abort(403);
+        }
+
+        $vehiculo  = Vehiculo::findOrFail($idVehiculo);
+        $documento = DocumentoVehiculo::where('id_doc_vehiculo', $idDocumento)
+            ->where('id_vehiculo', $vehiculo->id_vehiculo)
+            ->firstOrFail();
+
+        // Si tiene archivo en Drive, desvincularlo del registro (el archivo queda en Drive)
+        $tipo = $documento->tipo_documento;
+        $numero = $documento->numero_documento;
+
+        // Si este documento fue marcado como reemplazado por otro, limpiar esa referencia
+        DocumentoVehiculo::where('reemplazado_por', $idDocumento)
+            ->update(['reemplazado_por' => null]);
+
+        $documento->delete();
+
+        return redirect()
+            ->route('vehiculos.documentos.historial.completo', $vehiculo->id_vehiculo)
+            ->with('success', "Documento {$tipo} N° {$numero} eliminado correctamente.");
+    }
+
+    /**
+     * ============================================
      * CORRECCIÓN DE TIPO DE DOCUMENTO (solo ADMIN)
      * ============================================
      */

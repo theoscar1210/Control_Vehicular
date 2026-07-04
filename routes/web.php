@@ -122,7 +122,7 @@ Route::middleware(['auth', 'nocache'])->group(function () {
                 Route::get('/{documento}/edit', [DocumentoVehiculoController::class, 'edit'])->name('edit');
                 Route::put('/{documento}', [DocumentoVehiculoController::class, 'update'])->name('update');
                 Route::post('/{documento}/adjuntar', [DocumentoVehiculoController::class, 'adjuntarArchivo'])->name('adjuntar');
-                Route::post('/{documento}/corregir-tipo', [DocumentoVehiculoController::class, 'corregirTipo'])->name('corregir-tipo');
+                Route::delete('/{documento}', [DocumentoVehiculoController::class, 'destroy'])->name('destroy');
                 Route::get('/historial', [DocumentoVehiculoController::class, 'historialCompleto'])->name('historial.completo');
                 Route::get('/{tipo}/historial', [DocumentoVehiculoController::class, 'historial'])->name('historial');
             });

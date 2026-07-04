@@ -174,13 +174,15 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
                             </span>
 
                             @if(auth()->user()->rol === 'ADMIN')
-                            <button type="button" class="btn btn-sm btn-outline-secondary w-100 mt-2"
-                                data-bs-toggle="modal" data-bs-target="#modalCorregirTipo"
-                                data-doc-id="{{ $doc->id_doc_vehiculo }}"
-                                data-tipo-actual="{{ $doc->tipo_documento }}"
-                                data-numero="{{ $doc->numero_documento }}">
-                                <i class="fa-solid fa-pen-to-square me-1"></i>Corregir tipo
-                            </button>
+                            <form action="{{ route('vehiculos.documentos.destroy', ['vehiculo' => $vehiculo->id_vehiculo, 'documento' => $doc->id_doc_vehiculo]) }}"
+                                method="POST" class="mt-2"
+                                onsubmit="return confirm('¿Eliminar este documento ({{ $doc->tipo_documento }} N° {{ $doc->numero_documento }})? Esta acción no se puede deshacer.')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                                    <i class="fa-solid fa-trash me-1"></i>Eliminar documento
+                                </button>
+                            </form>
                             @endif
 
                             @if(!$doc->google_drive_file_id && in_array(auth()->user()->rol, ['ADMIN', 'SST']))
@@ -568,57 +570,5 @@ $vencidos = $documentosActivos->where('estado','VENCIDO')->count();
     }
 </style>
 
-@if(auth()->user()->rol === 'ADMIN')
-{{-- Modal corrección de tipo de documento (solo ADMIN) --}}
-<div class="modal fade" id="modalCorregirTipo" tabindex="-1" aria-labelledby="modalCorregirTipoLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header" style="background-color:#5B8238;">
-                <h5 class="modal-title text-white" id="modalCorregirTipoLabel">
-                    <i class="fa-solid fa-pen-to-square me-2"></i>Corregir tipo de documento
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-            </div>
-            <form id="formCorregirTipo" method="POST" action="">
-                @csrf
-                <div class="modal-body">
-                    <div class="alert alert-warning py-2 small">
-                        <i class="fa-solid fa-triangle-exclamation me-1"></i>
-                        Esta acción es irreversible. Úsela solo para corregir errores de registro.
-                    </div>
-                    <p class="mb-1"><strong>Documento N°:</strong> <span id="corregirNumero"></span></p>
-                    <p class="mb-3"><strong>Tipo actual:</strong> <span id="corregirTipoActual" class="badge bg-secondary"></span></p>
-                    <label class="form-label fw-semibold">Nuevo tipo de documento</label>
-                    <select name="tipo_documento" class="form-select" required>
-                        <option value="">-- Seleccione --</option>
-                        @foreach(\App\Models\DocumentoVehiculo::TIPOS as $tipo)
-                        <option value="{{ $tipo }}">{{ $tipo }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-danger">
-                        <i class="fa-solid fa-check me-1"></i>Confirmar corrección
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<script>
-document.getElementById('modalCorregirTipo').addEventListener('show.bs.modal', function (e) {
-    const btn    = e.relatedTarget;
-    const docId  = btn.dataset.docId;
-    const tipo   = btn.dataset.tipoActual;
-    const numero = btn.dataset.numero;
-    document.getElementById('corregirNumero').textContent     = numero;
-    document.getElementById('corregirTipoActual').textContent = tipo;
-    document.getElementById('formCorregirTipo').action =
-        '{{ url("vehiculos/" . $vehiculo->id_vehiculo . "/documentos") }}/' + docId + '/corregir-tipo';
-});
-</script>
-@endif
 
 @endsection
