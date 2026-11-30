@@ -32,14 +32,14 @@ $sinPadding = true;
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-sm-4 text-center">
-                    <div class="display-6 fw-bold" style="color:#5B8238;">v1.3.2</div>
+                    <div class="display-6 fw-bold" style="color:#5B8238;">v1.3.3</div>
                     <small class="text-muted">Versión estable</small>
                 </div>
                 <div class="col-sm-8">
                     <table class="table table-sm table-borderless mb-0">
                         <tr>
                             <td class="text-muted" width="40%">Lanzamiento:</td>
-                            <td class="fw-medium">Julio 2026</td>
+                            <td class="fw-medium">Noviembre 2026</td>
                         </tr>
                         <tr>
                             <td class="text-muted">Entorno:</td>
@@ -75,7 +75,21 @@ $sinPadding = true;
                 <li class="list-group-item">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <span class="badge me-2" style="background-color:#5B8238;">v1.3.2</span>
+                            <span class="badge me-2" style="background-color:#5B8238;">v1.3.3</span>
+                            <strong>Actualización de seguridad y correo semanal de alertas</strong>
+                            <ul class="mt-2 mb-0 small text-muted">
+                                <li>Dependencias actualizadas: corrige 87 vulnerabilidades reportadas (Laravel 12.74, Symfony, Guzzle, Dompdf, entre otras)</li>
+                                <li>Correo semanal ya no incluye alertas de vehículos eliminados ni de documentos renovados</li>
+                                <li>Correo semanal: vencidas primero y alertas según el rol del destinatario</li>
+                            </ul>
+                        </div>
+                        <small class="text-muted text-nowrap ms-2">Nov 2026</small>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="badge me-2" style="background-color:#6c757d;">v1.3.2</span>
                             <strong>Eliminación de documentos mal registrados</strong>
                             <ul class="mt-2 mb-0 small text-muted">
                                 <li>Admin puede eliminar un documento de vehículo registrado con error desde el historial</li>
