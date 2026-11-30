@@ -33,13 +33,16 @@ class EnviarAlertasSemanales extends Command
 
         // Obtener todas las alertas activas (documentos no renovados)
         // Se envían hasta que el documento sea renovado (solucionada = true)
+        // Mismos filtros que la pantalla de alertas (AlertaController)
         $alertas = Alerta::with([
             'documentoVehiculo.vehiculo.conductor',
-            'documentoConductor.conductor'
+            'documentoConductor.conductor',
+            'vehiculo.conductor'
         ])
             ->activas() // Solo alertas no solucionadas (documento no renovado)
             ->whereNull('deleted_at')
-            ->orderBy('tipo_vencimiento')
+            ->conDocumentoVigente() // Excluye documentos reemplazados y vehículos/conductores eliminados
+            ->orderByRaw("CASE WHEN tipo_vencimiento = 'VENCIDO' THEN 0 ELSE 1 END")
             ->orderByDesc('fecha_alerta')
             ->get();
 
@@ -47,9 +50,6 @@ class EnviarAlertasSemanales extends Command
             $this->info('No hay alertas pendientes. Todos los documentos están al día.');
             return 0;
         }
-
-        // Agrupar alertas por tipo de vencimiento
-        $alertasPorTipo = $alertas->groupBy('tipo_vencimiento');
 
         // Obtener usuarios SST y PORTERIA activos para enviar correos (ADMIN excluido)
         $destinatarios = Usuario::whereIn('rol', ['SST', 'PORTERIA'])
@@ -64,10 +64,21 @@ class EnviarAlertasSemanales extends Command
 
         // Preparar datos del correo
         $fecha = Carbon::now()->format('d/m/Y H:i');
-        $totalAlertas = $alertas->count();
 
         // Enviar correo a cada destinatario
         foreach ($destinatarios as $usuario) {
+            // Solo las alertas visibles para el rol del destinatario
+            $alertasUsuario = $alertas->filter(
+                fn ($alerta) => in_array($alerta->visible_para, ['TODOS', $usuario->rol])
+            );
+
+            if ($alertasUsuario->isEmpty()) {
+                continue;
+            }
+
+            $alertasPorTipo = $alertasUsuario->groupBy('tipo_vencimiento');
+            $totalAlertas = $alertasUsuario->count();
+
             try {
                 Mail::send('emails.alertas-semanales', [
                     'usuario' => $usuario,
@@ -85,7 +96,7 @@ class EnviarAlertasSemanales extends Command
             }
         }
 
-        $this->info("Proceso completado. Total alertas: {$totalAlertas}");
+        $this->info("Proceso completado. Total alertas: {$alertas->count()}");
         return 0;
     }
 }

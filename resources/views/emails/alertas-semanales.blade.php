@@ -147,6 +147,13 @@
                                     if ($alerta->documentoVehiculo->vehiculo->conductor) {
                                         $conductorEmail = $alerta->documentoVehiculo->vehiculo->conductor->nombre . ' ' . $alerta->documentoVehiculo->vehiculo->conductor->apellido;
                                     }
+                                } elseif ($alerta->vehiculo) {
+                                    // Alerta directa al vehículo (sin documento registrado)
+                                    $placaEmail = $alerta->vehiculo->placa;
+                                    $clasificacionEmail = $alerta->vehiculo->clasificacion;
+                                    if ($alerta->vehiculo->conductor) {
+                                        $conductorEmail = $alerta->vehiculo->conductor->nombre . ' ' . $alerta->vehiculo->conductor->apellido;
+                                    }
                                 }
                                 if ($alerta->documentoConductor && $alerta->documentoConductor->conductor) {
                                     $conductorEmail = $alerta->documentoConductor->conductor->nombre . ' ' . $alerta->documentoConductor->conductor->apellido;
@@ -182,7 +189,7 @@
                                 <div class="alert-date">
                                     📅 Fecha de alerta: {{ optional($alerta->fecha_alerta)->format('d/m/Y') ?? 'No especificada' }}
                                 </div>
-                                @if($alerta->id_doc_vehiculo)
+                                @if($alerta->id_doc_vehiculo || ($alerta->id_vehiculo && !$alerta->id_doc_conductor))
                                     <div class="alert-date">📄 Tipo: Documento de Vehículo</div>
                                 @endif
                                 @if($alerta->id_doc_conductor)
@@ -211,7 +218,7 @@
         </div>
 
         <div class="footer">
-            <p style="margin: 0;">© 2025 Club Campestre Altos del Chicalá</p>
+            <p style="margin: 0;">© {{ date('Y') }} Club Campestre Altos del Chicalá</p>
             <p style="margin: 5px 0 0 0;">Todos los derechos reservados</p>
         </div>
     </div>
