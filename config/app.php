@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Versión de la aplicación
+    |--------------------------------------------------------------------------
+    |
+    | Versión mostrada en el footer y en "Acerca del Sistema".
+    | Actualizar aquí en cada release (ver historial en admin/about.blade.php).
+    |
+    */
+
+    'version' => 'v1.3.3',
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     | Este valor determina el «entorno» en el que se está ejecutando actualmente su aplicación.

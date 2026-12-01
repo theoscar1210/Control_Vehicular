@@ -32,7 +32,7 @@ $sinPadding = true;
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-sm-4 text-center">
-                    <div class="display-6 fw-bold" style="color:#5B8238;">v1.3.3</div>
+                    <div class="display-6 fw-bold" style="color:#5B8238;">{{ config('app.version') }}</div>
                     <small class="text-muted">Versión estable</small>
                 </div>
                 <div class="col-sm-8">
